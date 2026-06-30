@@ -24,7 +24,7 @@ export default function Dashboard() {
 
             // 📊 Dashboard stats
             const statsRes = await axios.get(
-                "http://localhost:5000/api/dashboard",
+                `${import.meta.env.VITE_API_URL}/api/dashboard`,
                 {
                     headers: { Authorization: `Bearer ${token}` },
                 }
@@ -34,7 +34,7 @@ export default function Dashboard() {
 
             // 📂 Resumes
             const resumeRes = await axios.get(
-                "http://localhost:5000/api/resume",
+                `${import.meta.env.VITE_API_URL}/api/resume`,
                 {
                     headers: { Authorization: `Bearer ${token}` },
                 }
@@ -62,7 +62,7 @@ export default function Dashboard() {
     const handleDelete = async (id) => {
         try {
             await axios.delete(
-                `http://localhost:5000/api/resume/${id}`,
+                 `${import.meta.env.VITE_API_URL}/api/resume/${id}`,
                 {
                     headers: { Authorization: `Bearer ${token}` },
                 }
